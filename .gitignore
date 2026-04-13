@@ -1,0 +1,14 @@
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Outputs (inference results)
+demo/rec_result/
+demo/rec_result_new/

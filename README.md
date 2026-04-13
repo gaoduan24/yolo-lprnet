@@ -60,3 +60,14 @@ LPRNet| test | 100 | 94.30% | 1.7M
 3. 模型方面，可不可以加一些提高图像分辨率的算法，在检测到车牌区域位置，先提高车牌区域分辨率，再进行识别。
 4. 模型方面，可不可以加一些图片矫正的算法，在检测到车牌区域位置，先矫正车牌图片，再进行识别。
 
+
+## 七、RK3568（NPU）部署建议（两段式）
+
+如果你的目标是部署到 RK3568（有 NPU）这类板子，推荐：YOLOv5 上 NPU（RKNN），LPRNet 先上 CPU（ONNXRuntime/NCNN）。
+
+- 导出脚本：
+  - tools/export_yolov5_onnx.py
+  - tools/export_lprnet_onnx.py
+- 部署文档：
+  - deploy/rk3568.md
+

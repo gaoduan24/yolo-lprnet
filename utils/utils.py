@@ -848,7 +848,7 @@ def transform( img):
 def apply_classifier(x, model, img, im0):
     # applies a second stage classifier to yolo outputs
     im0 = [im0] if isinstance(im0, np.ndarray) else im0
-    plat_num=0
+    plat_num = []
     for i, d in enumerate(x):  # per image
         if d is not None and len(d):
             d = d.clone()
@@ -897,7 +897,9 @@ def apply_classifier(x, model, img, im0):
                     pre_c = c
                 preb_labels.append(no_repeat_blank_label)
 
-            plat_num = np.array(preb_labels)
+            # Keep as a list-of-lists to support variable-length outputs
+            # (e.g. multiple plates or differing decoded lengths).
+            plat_num = preb_labels
     return x, plat_num
 
 
